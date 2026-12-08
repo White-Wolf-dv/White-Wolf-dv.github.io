@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased selection:bg-[#6366F1]/30 selection:text-[#fafafa]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White-Wolf-dv / Independent Developer</title>
+    <meta name="description" content="Personal developer portfolio and live GitHub repositories of White-Wolf-dv. Building practical software, small utilities, and open-source experiments.">
+    <meta name="theme-color" content="#030308">
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="White-Wolf-dv / Independent Developer">
+    <meta property="og:description" content="Building practical software, small utilities, and experimental projects — sharing what I learn along the way on GitHub.">
+    <meta property="og:url" content="https://white-wolf-dv.github.io">
+
+    <!-- Inline SVG Favicon (GitHub Pages Ready) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='%23030308' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafafa' font-family='sans-serif' font-weight='700' font-size='24' letter-spacing='-1'%3EWW%3C/text%3E%3C/svg%3E">
+
+    <!-- External Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@400;500;600;700&family=Sarpanch:wght@400;500;600;700&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #030308;
+            --fg: #fafafa;
+            --muted: #a1a1ba;
+            --border: #1c2038;
+            --accent: #6366F1;
+            --accent-blue: #3B82F6;
+            --accent-violet: #7C5CFF;
+            --accent-purple: #A855F7;
+            --panel: rgba(12, 15, 30, 0.52);
+        }
+
+        html {
+            background-color: var(--bg);
+            color: var(--fg);
+        }
+
+        body {
+            font-family: "Sarpanch", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: clip;
+            margin: 0;
+            padding: 0;
+            overscroll-behavior-y: none;
+            line-height: 1.6;
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+
+        .font-display {
+            font-family: "Orbitron", "Vazirmatn", sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .font-mono-code {
+            font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        }
+
+        /* Hide scrollbars cleanly */
+        ::-webkit-scrollbar { display: none; }
+        * { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Typography Mask Reveal Utility (Mobile-safe height) */
+        .line-wrapper {
+            display: block;
+            overflow: hidden;
+            line-height: 1.15;
+            height: auto;
+            padding: 0.06em 0;
+            margin: 0;
+        }
+
+        .line-content {
+            display: block;
+            will-change: transform;
+        }
+
+        .bg-noise {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.018;
+            pointer-events: none;
+        }
+
+        /* Nav active state */
+        .nav-link.is-active {
+            color: var(--accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: right;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Glassmorphic Section Slab */
+        .section-slab {
+            max-width: 1320px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-slab::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(168, 85, 247, 0.05) 0%, rgba(59, 130, 246, 0.01) 46%), rgba(7, 9, 20, 0.34);
+            border: 1px solid rgba(124, 92, 255, 0.16);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(168, 85, 247, 0.08);
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 0;
+            transition: background 0.8s ease, border-color 0.8s ease;
+        }
+
+        .section-slab::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(900px 320px at 50% 0%, rgba(99, 102, 241, 0.14) 0%, rgba(168, 85, 247, 0.08) 40%, rgba(0, 0, 0, 0) 70%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.16) 100%);
+            opacity: 0.4;
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @media (min-width: 768px) {
+            .section-slab::before,
+            .section-slab::after {
+                inset: -16px;
+            }
+            .section-slab::before {
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+            }
+        }
+
+        .section-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Phase 2 Grid & Scanline */
+        #phase-2-grid {
+            opacity: 0.05;
+            background:
+                repeating-linear-gradient(
+                    to right,
+                    rgba(124, 92, 255, 0.3) 0px,
+                    rgba(124, 92, 255, 0.3) 1px,
+                    rgba(255, 255, 255, 0) 1px,
+                    rgba(255, 255, 255, 0) calc(100% / 12)
+                ),
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(59, 130, 246, 0.18) 0px,
+                    rgba(59, 130, 246, 0.18) 1px,
+                    rgba(255, 255, 255, 0) 1px,
+                    rgba(255, 255, 255, 0) 56px
+                );
+            mix-blend-mode: screen;
+        }
+
+        #phase-2-scanline {
+            top: -10%;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0), rgba(59, 130, 246, 0.85), rgba(168, 85, 247, 0.9), rgba(168, 85, 247, 0));
+            box-shadow: 0 0 18px rgba(124, 92, 255, 0.85);
+            opacity: 0;
+        }
+
+        /* Interactive filter & sort pills */
+        .filter-pill.is-active,
+        .sort-pill.is-active {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        /* Mobile & Tablet (< 1024px): Natural stacked flow for Pinned Stage */
+        @media (max-width: 1023px) {
+            #pinned-stage {
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            #stage-phases-wrapper {
+                position: relative !important;
+                inset: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                padding: 0 !important;
+                perspective: none !important;
+            }
+            #phase-1-content,
+            #phase-2-content,
+            #phase-3-content,
+            #bridge-content {
+                position: relative !important;
+                inset: auto !important;
+                opacity: 1 !important;
+                filter: none !important;
+                transform: none !important;
+                pointer-events: auto !important;
+            }
+            #phase-3-intro,
+            .bridge-stagger,
+            .feature-card {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="m-0 p-0">
+
+    <!-- Global Header / Navigation -->
+    <header class="fixed top-0 w-full z-50 backdrop-blur-md bg-[var(--bg)]/75 border-b border-[var(--border)] transition-colors duration-700">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 py-3.5 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <button type="button" data-scroll-to="#pinned-stage" class="flex items-center gap-3 text-left focus:outline-none group">
+                <div class="w-8 h-8 border border-[var(--accent)]/60 bg-[var(--accent)]/10 flex items-center justify-center overflow-hidden rounded-sm flex-shrink-0">
+                    <img id="nav-avatar" src="" alt="White-Wolf-dv" class="w-full h-full object-cover hidden">
+                    <span id="nav-avatar-fallback" class="font-display text-[11px] font-bold tracking-tight bg-gradient-to-r from-[#3B82F6] to-[#A855F7] bg-clip-text text-transparent">WW</span>
+                </div>
+                <span class="font-display text-xs sm:text-sm font-medium tracking-widest uppercase text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
+                    WHITE-WOLF-DV
+                </span>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex gap-8 items-center" aria-label="Main navigation">
+                <a href="#about" data-scroll-to="#about" class="nav-link text-xs uppercase tracking-widest text-[var(--muted)] hover:text-[var(--accent)] transition-colors relative pb-1">About</a>
+                <a href="#phase-3-content" data-scroll-to="#phase-3-content" class="nav-link text-xs uppercase tracking-widest text-[var(--muted)] hover:text-[var(--accent)] transition-colors relative pb-1">Approach</a>
+                <a href="#repos" data-scroll-to="#repos" class="nav-link text-xs uppercase tracking-widest text-[var(--muted)] hover:text-[var(--accent)] transition-colors relative pb-1">Repositories</a>
+                <a href="#workflow" data-scroll-to="#workflow" class="nav-link text-xs uppercase tracking-widest text-[var(--muted)] hover:text-[var(--accent)] transition-colors relative pb-1">Workflow</a>
+                <a href="#contact" data-scroll-to="#contact" class="nav-link text-xs uppercase tracking-widest text-[var(--muted)] hover:text-[var(--accent)] transition-colors relative pb-1">Contact</a>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div class="hidden xl:flex flex-col items-end text-[10px] tracking-widest uppercase text-[var(--muted)] font-mono-code">
+                    <span class="text-[var(--accent)] flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-[var(--accent)] rounded-full animate-pulse"></span>
+                        @White-Wolf-dv
+                    </span>
+                    <span id="nav-repo-count">Repos: --</span>
+                </div>
+
+                <a href="https://github.com/White-Wolf-dv" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-widest border border-[var(--border)] bg-transparent px-4 py-2 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors font-medium rounded-sm text-[var(--fg)]">
+                    <!-- Inline GitHub SVG -->
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden p-2 border border-[var(--border)] bg-[var(--panel)] text-[var(--fg)] hover:border-[var(--accent)] transition-colors rounded-sm focus:outline-none">
+                    <svg id="icon-hamburger" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="6" x2="20" y2="6"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="18" x2="20" y2="18"/>
+                    </svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Glassmorphic Drawer -->
+        <div id="mobile-drawer" class="lg:hidden hidden border-t border-[var(--border)] bg-[#050611]/95 backdrop-blur-md">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="#about" data-scroll-to="#about" class="mobile-nav-link text-sm uppercase tracking-widest text-[var(--fg)] hover:text-[var(--accent)] py-2 border-b border-[var(--border)]/60">About</a>
+                <a href="#phase-3-content" data-scroll-to="#phase-3-content" class="mobile-nav-link text-sm uppercase tracking-widest text-[var(--fg)] hover:text-[var(--accent)] py-2 border-b border-[var(--border)]/60">Approach</a>
+                <a href="#repos" data-scroll-to="#repos" class="mobile-nav-link text-sm uppercase tracking-widest text-[var(--fg)] hover:text-[var(--accent)] py-2 border-b border-[var(--border)]/60">Repositories</a>
+                <a href="#workflow" data-scroll-to="#workflow" class="mobile-nav-link text-sm uppercase tracking-widest text-[var(--fg)] hover:text-[var(--accent)] py-2 border-b border-[var(--border)]/60">Workflow</a>
+                <a href="#contact" data-scroll-to="#contact" class="mobile-nav-link text-sm uppercase tracking-widest text-[var(--fg)] hover:text-[var(--accent)] py-2 border-b border-[var(--border)]/60">Contact</a>
+                <a href="https://github.com/White-Wolf-dv" target="_blank" rel="noopener noreferrer" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs uppercase tracking-widest font-medium bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] text-white rounded-sm">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span>GitHub Profile</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- LAYER 1: WebGL Canvas Background -->
+    <div id="webgl-container" class="fixed inset-0 z-0 pointer-events-none w-full h-full">
+        <div class="absolute inset-0 bg-noise z-10"></div>
+    </div>
+
+    <!-- LAYER 2: Main DOM Content -->
+    <main id="app-wrapper" class="relative z-10 w-full pb-20 overflow-x-clip">
+
+        <!-- SECTION 1: PINNED STAGE (Desktop >= 1024px) / NATURAL STACKED FLOW (Mobile < 1024px) -->
+        <section id="pinned-stage" class="relative lg:h-screen w-full flex items-center justify-center lg:overflow-hidden bg-transparent">
+
+            <!-- Desktop HUD Corner Indicators -->
+            <div class="hidden lg:flex absolute inset-0 z-30 pointer-events-none flex-col justify-between p-6 md:px-12 md:py-8 mt-16">
+                <div class="flex justify-between items-center opacity-0 translate-y-[-10px]" id="ui-top">
+                    <div class="text-[10px] font-mono-code tracking-widest uppercase text-[var(--muted)]">
+                        01 / PROFILE
+                    </div>
+                    <div class="text-[10px] font-mono-code uppercase tracking-widest text-[var(--muted)]">
+                        GITHUB / WHITE-WOLF-DV
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-end opacity-0 translate-y-[10px]" id="ui-bottom">
+                    <div class="flex flex-col gap-1 text-[10px] text-[var(--muted)] font-mono-code tracking-widest uppercase">
+                        <span>@White-Wolf-dv</span>
+                        <span>Public Repositories</span>
+                    </div>
+                    <div class="flex flex-col items-end gap-3 text-[10px] uppercase tracking-widest text-[var(--muted)] font-mono-code">
+                        <span>Scroll Progress</span>
+                        <div class="w-[2px] h-12 bg-[var(--border)] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#3B82F6] to-[#A855F7] transform origin-top scale-y-0 will-change-transform" id="scroll-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phases Container -->
+            <div id="stage-phases-wrapper" class="flex w-full z-20 lg:px-6 lg:absolute lg:inset-0 items-center justify-center lg:perspective-[1000px]">
+
+                <!-- Phase 1: Hero Arrival -->
+                <div id="phase-1-content" class="lg:absolute flex flex-col items-center justify-center text-center w-full min-h-[92svh] lg:min-h-0 pt-24 pb-16 lg:py-0 px-5 sm:px-8 pointer-events-auto">
+                    <div class="w-full max-w-[980px] mx-auto flex flex-col items-center">
+                        <h1 class="text-3xl sm:text-5xl lg:text-7xl tracking-tight font-medium flex flex-col items-center mb-6 drop-shadow-2xl">
+                            <span class="line-wrapper">
+                                <span id="hero-title-name" class="line-content sm:whitespace-nowrap text-[var(--fg)] font-display">
+                                    White-Wolf-dv
+                                </span>
+                            </span>
+                            <span class="line-wrapper mt-1">
+                                <span class="line-content sm:whitespace-nowrap bg-gradient-to-r from-[#3B82F6] via-[#7C5CFF] to-[#A855F7] bg-clip-text text-transparent font-display">
+                                    Independent Developer
+                                </span>
+                            </span>
+                        </h1>
+
+                        <div class="flex flex-col items-center gap-4 mt-2 lg:opacity-0 lg:translate-y-[15px]" id="hero-descriptor">
+                            <span class="text-[10px] sm:text-xs tracking-[0.2em] uppercase text-[var(--accent)] font-mono-code font-medium">
+                                CODE · TOOLS · EXPERIMENTS · OPEN SOURCE
+                            </span>
+                            <p id="hero-bio" class="text-sm sm:text-base text-[var(--muted)] font-normal max-w-xl leading-relaxed">
+                                Building practical software, small utilities, and experimental projects — sharing what I learn along the way on GitHub.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row w-full sm:w-auto justify-center gap-3.5 sm:gap-4 mt-9 lg:opacity-0 lg:translate-y-[15px]" id="hero-ctas">
+                            <button type="button" data-scroll-to="#repos" class="w-full sm:w-auto px-8 py-4 text-xs tracking-widest uppercase font-medium bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] text-white hover:from-white hover:to-white hover:text-black transition-all duration-300 rounded-sm focus:outline-none shadow-[0_0_24px_rgba(99,102,241,0.3)]">
+                                View Repositories
+                            </button>
+                            <a href="https://github.com/White-Wolf-dv" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 text-xs tracking-widest uppercase font-medium border border-[var(--border)] bg-black/50 backdrop-blur-md text-[var(--fg)] hover:bg-[var(--fg)] hover:text-black transition-colors duration-300 rounded-sm inline-flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                </svg>
+                                <span>GitHub Profile</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2: Statement with Scanline -->
+                <div id="phase-2-content" class="lg:absolute lg:inset-0 w-full flex flex-col items-center justify-center text-center lg:opacity-0 lg:pointer-events-none lg:blur-[6px] lg:scale-[0.98] px-5 sm:px-8 py-16 lg:py-0 overflow-hidden mobile-reveal">
+                    <div id="phase-2-grid" class="absolute inset-0 pointer-events-none hidden lg:block"></div>
+                    <div id="phase-2-scanline" class="absolute left-0 right-0 pointer-events-none hidden lg:block"></div>
+                    <div class="w-full max-w-[920px] mx-auto flex flex-col items-center py-6 md:py-16 relative z-10">
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl tracking-tight font-normal leading-relaxed text-[var(--fg)] drop-shadow-2xl">
+                            Writing clean code and exploring new ideas,
+                            <br class="hidden sm:inline">
+                            <span class="bg-gradient-to-r from-[#3B82F6] to-[#A855F7] bg-clip-text text-transparent">one commit at a time.</span>
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Phase 3: 02 / APPROACH (4 Cards with Guaranteed Inline SVG Icons) -->
+                <div id="phase-3-content" class="lg:absolute w-full flex flex-col items-center justify-center lg:opacity-0 lg:pointer-events-none px-4 sm:px-6 py-14 lg:py-0">
+                    <div id="phase-3-intro" class="w-full max-w-[980px] mx-auto text-center mb-8 lg:mb-6 px-2 lg:opacity-0 lg:translate-y-[20px] mobile-reveal">
+                        <div class="text-[10px] text-[var(--accent)] font-mono-code font-medium tracking-widest mb-3 uppercase">02 / APPROACH</div>
+                        <h3 class="text-2xl md:text-3xl tracking-tight text-[var(--fg)] font-medium mb-2">How I build software.</h3>
+                        <p class="text-sm md:text-base text-[var(--muted)] font-normal max-w-xl mx-auto">A straightforward approach to writing, testing, and sharing code.</p>
+                    </div>
+
+                    <!-- 4 Approach Cards -->
+                    <div class="w-full max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+
+                        <!-- Card 01: Keep It Simple -->
+                        <div class="feature-card aspect-auto lg:aspect-[3/4] bg-[rgba(12,14,28,0.6)] backdrop-blur-md md:backdrop-blur-xl border border-[var(--border)] flex flex-col rounded-sm group relative overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)] mobile-reveal">
+                            <div class="h-32 sm:h-36 lg:h-auto lg:aspect-video w-full border-b border-[var(--border)] bg-[var(--panel)] flex flex-col relative z-20 group-hover:bg-[rgba(22,22,48,0.6)] transition-colors duration-500">
+                                <div class="h-5 border-b border-[var(--border)] flex items-center px-2.5 gap-1.5 bg-black/40">
+                                    <div class="w-1.5 h-1.5 bg-[#3B82F6]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#6366F1]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#A855F7]"></div>
+                                </div>
+                                <div class="flex-1 flex items-center justify-center w-full h-full">
+                                    <!-- Inline SVG: Minimalist Layers -->
+                                    <svg class="w-11 h-11 text-[var(--accent-blue)] opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                        <polyline points="2 12 12 17 22 12"/>
+                                        <polyline points="2 17 12 22 22 17"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-end z-20">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-[10px] font-mono-code tracking-widest text-[var(--muted)] uppercase">01</span>
+                                </div>
+                                <h4 class="text-lg tracking-tight font-medium text-[var(--fg)] mb-2 group-hover:text-white transition-colors">Keep It Simple</h4>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed font-normal">Focusing on clear, readable code and straightforward solutions instead of unnecessary complexity.</p>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#3B82F6] to-[#A855F7] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                        </div>
+
+                        <!-- Card 02: Learn by Building (FIXED ICON: Crisp Inline Code-Terminal SVG) -->
+                        <div class="feature-card aspect-auto lg:aspect-[3/4] bg-[rgba(12,14,28,0.6)] backdrop-blur-md md:backdrop-blur-xl border border-[var(--border)] flex flex-col rounded-sm group relative overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)] mobile-reveal">
+                            <div class="h-32 sm:h-36 lg:h-auto lg:aspect-video w-full border-b border-[var(--border)] bg-[var(--panel)] flex flex-col relative z-20 group-hover:bg-[rgba(22,22,48,0.6)] transition-colors duration-500">
+                                <div class="h-5 border-b border-[var(--border)] flex items-center px-2.5 gap-1.5 bg-black/40">
+                                    <div class="w-1.5 h-1.5 bg-[#3B82F6]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#6366F1]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#A855F7]"></div>
+                                </div>
+                                <div class="flex-1 flex items-center justify-center w-full h-full">
+                                    <!-- Inline SVG: Code Terminal -->
+                                    <svg class="w-11 h-11 text-[var(--accent)] opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="2" y="3" width="20" height="18" rx="2"/>
+                                        <polyline points="7 9 10 12 7 15"/>
+                                        <line x1="13" y1="15" x2="17" y2="15"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-end z-20">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-[10px] font-mono-code tracking-widest text-[var(--muted)] uppercase">02</span>
+                                </div>
+                                <h4 class="text-lg tracking-tight font-medium text-[var(--fg)] mb-2 group-hover:text-white transition-colors">Learn by Building</h4>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed font-normal">Picking up new languages, tools, and workflows directly through hands-on projects.</p>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#3B82F6] to-[#A855F7] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                        </div>
+
+                        <!-- Card 03: Open Source -->
+                        <div class="feature-card aspect-auto lg:aspect-[3/4] bg-[rgba(12,14,28,0.6)] backdrop-blur-md md:backdrop-blur-xl border border-[var(--border)] flex flex-col rounded-sm group relative overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)] mobile-reveal">
+                            <div class="h-32 sm:h-36 lg:h-auto lg:aspect-video w-full border-b border-[var(--border)] bg-[var(--panel)] flex flex-col relative z-20 group-hover:bg-[rgba(22,22,48,0.6)] transition-colors duration-500">
+                                <div class="h-5 border-b border-[var(--border)] flex items-center px-2.5 gap-1.5 bg-black/40">
+                                    <div class="w-1.5 h-1.5 bg-[#3B82F6]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#6366F1]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#A855F7]"></div>
+                                </div>
+                                <div class="flex-1 flex items-center justify-center w-full h-full">
+                                    <!-- Inline SVG: Git Branch -->
+                                    <svg class="w-11 h-11 text-[var(--accent-violet)] opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="6" y1="3" x2="6" y2="15"/>
+                                        <circle cx="18" cy="6" r="3"/>
+                                        <circle cx="6" cy="18" r="3"/>
+                                        <path d="M18 9a9 9 0 0 1-9 9"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-end z-20">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-[10px] font-mono-code tracking-widest text-[var(--muted)] uppercase">03</span>
+                                </div>
+                                <h4 class="text-lg tracking-tight font-medium text-[var(--fg)] mb-2 group-hover:text-white transition-colors">Open Source</h4>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed font-normal">Publishing utilities and experiments publicly so they can be reused, inspected, or improved.</p>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#3B82F6] to-[#A855F7] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                        </div>
+
+                        <!-- Card 04: Steady Iteration -->
+                        <div class="feature-card aspect-auto lg:aspect-[3/4] bg-[rgba(12,14,28,0.6)] backdrop-blur-md md:backdrop-blur-xl border border-[var(--border)] flex flex-col rounded-sm group relative overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)] mobile-reveal">
+                            <div class="h-32 sm:h-36 lg:h-auto lg:aspect-video w-full border-b border-[var(--border)] bg-[var(--panel)] flex flex-col relative z-20 group-hover:bg-[rgba(22,22,48,0.6)] transition-colors duration-500">
+                                <div class="h-5 border-b border-[var(--border)] flex items-center px-2.5 gap-1.5 bg-black/40">
+                                    <div class="w-1.5 h-1.5 bg-[#3B82F6]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#6366F1]"></div>
+                                    <div class="w-1.5 h-1.5 bg-[#A855F7]"></div>
+                                </div>
+                                <div class="flex-1 flex items-center justify-center w-full h-full">
+                                    <!-- Inline SVG: Refresh / Cycle -->
+                                    <svg class="w-11 h-11 text-[var(--accent-purple)] opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                        <path d="M3 3v5h5"/>
+                                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                        <path d="M16 16h5v5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-end z-20">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-[10px] font-mono-code tracking-widest text-[var(--muted)] uppercase">04</span>
+                                </div>
+                                <h4 class="text-lg tracking-tight font-medium text-[var(--fg)] mb-2 group-hover:text-white transition-colors">Steady Iteration</h4>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed font-normal">Shipping working versions early and refining them gradually based on real use.</p>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#3B82F6] to-[#A855F7] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Phase 4: Bridge Moment -->
+                <div id="bridge-content" class="lg:absolute flex flex-col items-center justify-center text-center w-full lg:opacity-0 lg:pointer-events-none lg:blur-[10px] lg:translate-y-[20px] px-5 sm:px-8 py-14 lg:py-0 mobile-reveal">
+                    <div class="w-full max-w-[920px] mx-auto flex flex-col items-center py-6 md:py-16">
+                        <div class="bridge-stagger text-[10px] font-mono-code text-[var(--accent)] font-medium tracking-widest mb-5 uppercase flex items-center gap-3 lg:opacity-0 lg:translate-y-[12px]">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent)] rounded-none"></span>
+                            [ WHITE-WOLF-DV ]
+                        </div>
+                        <h2 class="bridge-stagger text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-[var(--fg)] font-medium drop-shadow-2xl mb-4 lg:opacity-0 lg:translate-y-[12px]">
+                            Code is better when it's useful.
+                        </h2>
+                        <p class="bridge-stagger text-sm md:text-base text-[var(--muted)] font-normal max-w-[640px] mx-auto lg:opacity-0 lg:translate-y-[12px]">
+                            From small scripts to larger tools, every repository is <span class="bg-gradient-to-r from-[#3B82F6] to-[#A855F7] bg-clip-text text-transparent font-medium">a step forward.</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: ABOUT & LIVE GITHUB PROFILE -->
+        <section id="about" class="relative py-12 md:py-24 px-4 sm:px-6 md:px-8 z-10 w-full reveal-block">
+            <div class="section-slab">
+                <div class="section-inner py-14 px-5 sm:px-8 md:py-24 md:px-12 max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+                        <!-- Left: Live GitHub Profile Card -->
+                        <div class="lg:col-span-5 flex flex-col justify-start">
+                            <div class="text-[10px] font-mono-code text-[var(--accent)] font-medium tracking-widest mb-5 uppercase flex items-center gap-3 reveal-item">
+                                <span class="w-1.5 h-1.5 bg-[var(--accent)] animate-pulse"></span>
+                                [ ABOUT ]
+                            </div>
+
+                            <!-- Avatar & Identity -->
+                            <div class="flex items-center gap-4 mb-6 reveal-item">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 border border-[var(--accent)]/60 bg-[var(--panel)] p-1 flex-shrink-0 rounded-sm overflow-hidden">
+                                    <img id="profile-avatar" src="" alt="White-Wolf-dv Avatar" class="w-full h-full object-cover hidden">
+                                    <div id="profile-avatar-fallback" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#3B82F6]/20 to-[#A855F7]/20">
+                                        <span class="font-display text-lg font-bold bg-gradient-to-r from-[#3B82F6] to-[#A855F7] bg-clip-text text-transparent">WW</span>
+                                    </div>
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 id="profile-name" class="text-xl sm:text-2xl font-display font-medium tracking-tight text-[var(--fg)] truncate">
+                                        White-Wolf-dv
+                                    </h2>
+                                    <a href="https://github.com/White-Wolf-dv" target="_blank" rel="noopener noreferrer" class="text-xs font-mono-code text-[var(--accent)] hover:underline tracking-wider">
+                                        @White-Wolf-dv
+                                    </a>
+                                    <div id="profile-meta" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--muted)] mt-1">
+                                        <span>GitHub Developer</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p id="profile-bio" class="text-sm text-[var(--muted)] leading-relaxed font-normal mb-8 reveal-item">
+                                Independent developer focused on practical software, small utilities, and learning through open-source projects on GitHub.
+                            </p>
+
+                            <!-- Live Stats Grid -->
+                            <div class="grid grid-cols-2 gap-3.5 reveal-item">
+                                <div class="border border-[var(--border)] bg-[var(--panel)] p-4 rounded-sm">
+                                    <div class="text-[10px] font-mono-code uppercase tracking-widest text-[var(--muted)] mb-1">Public Repos</div>
+                                    <div id="stat-repos" class="text-2xl font-display font-medium text-[var(--fg)]">--</div>
+                                </div>
+                                <div class="border border-[var(--border)] bg-[var(--panel)] p-4 rounded-sm">
+                                    <div class="text-[10px] font-mono-code uppercase tracking-widest text-[var(--muted)] mb-1">Followers</div>
+                                    <div id="stat-followers" class="text-2xl font-display font-medium text-[var(--fg)]">--</div>
+                                </div>
+                                <div class="border border-[var(--border)] bg-[var(--panel)] p-4 rounded-sm">
+                                    <div class="text-[10px] font-mono-code uppercase tracking-widest text-[var(--muted)] mb-1">Total Stars</div>
+                                    <div id="stat-stars" class="text-2xl font-display font-medium text-[var(--fg)]">--</div>
+                                </div>
+                                <div class="border border-[var(--border)] bg-[var(--panel)] p-4 rounded-sm">
+                                    <div class="text-[10px] font-mono-code uppercase tracking-widest text-[var(--muted)] mb-1">Top Language</div>
+                                    <div id="stat-top-lang" class="text-lg sm:text-xl font-display font-medium text-[var(--accent-blue)] truncate">--</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: 4 Developer Focus Points -->
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 reveal-item">
+                            <div class="flex flex-col gap-3 border-t border-[var(--border)] pt-5">
+                                <!-- Wrench / Utility SVG -->
+                                <svg class="w-6 h-6 text-[var(--accent-blue)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                </svg>
+                                <h3 class="text-sm font-medium text-[var(--fg)] tracking-tight">Practical Utilities</h3>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed">Building small, focused tools and scripts that solve real day-to-day problems without extra bloat.</p>
+                            </div>
+
+                            <div class="flex flex-col gap-3 border-t border-[var(--border)] pt-5">
+                                <!-- Globe / Cross-Platform SVG -->
+                                <svg class="w-6 h-6 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                </svg>
+                                <h3 class="text-sm font-medium text-[var(--fg)] tracking-tight">Cross-Platform Mindset</h3>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed">Writing portable code and responsive web interfaces that work cleanly across desktop and mobile.</p>
+                            </div>
+
+                            <div class="flex flex-col gap-3 border-t border-[var(--border)] pt-5">
+                                <!-- Book / Hands-On Learning SVG -->
+                                <svg class="w-6 h-6 text-[var(--accent-violet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                </svg>
+                                <h3 class="text-sm font-medium text-[var(--fg)] tracking-tight">Hands-On Learning</h3>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed">Exploring new frameworks, APIs, and programming patterns by turning curiosity into working prototypes.</p>
+                            </div>
+
+                            <div class="flex flex-col gap-3 border-t border-[var(--border)] pt-5">
+                                <!-- Code / Open Repositories SVG -->
+                                <svg class="w-6 h-6 text-[var(--accent-purple)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="16 18 22 12 16 6"/>
+                                    <polyline points="8 6 2 12 8 18"/>
+                                </svg>
+                                <h3 class="text-sm font-medium text-[var(--fg)] tracking-tight">Open Repositories</h3>
+                                <p class="text-xs text-[var(--muted)] leading-relaxed">Keeping projects public on GitHub so others can inspect the source, learn from it, or contribute.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LIVE REPOSITORIES & LANGUAGE BREAKDOWN -->
+        <section id="repos" class="relative py-12 md:py-24 px-4 sm:px-6 md:px-8 z-10 w-full reveal-block">
+            <div class="section-slab">
+                <div class="section-inner py-14 px-5 sm:px-8 md:py-24 md:px-12 max-w-7xl mx-auto">
+
+                    <div class="mb-10 text-center reveal-item">
+                        <div class="text-[10px] font-mono-code text-[var(--accent)] font-medium tracking-widest mb-3 uppercase">03 / REPOSITORIES</div>
+                        <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-[var(--fg)] mb-3">Public Projects</h2>
+                        <p class="text-sm text-[var(--muted)] max-w-2xl mx-auto leading-relaxed">
+                            Live repositories fetched from <span class="text-[var(--fg)] font-mono-code text-xs">github.com/White-Wolf-dv</span>.
+                        </p>
+                    </div>
+
+                    <!-- Live Language Breakdown Bar -->
+                    <div class="mb-10 border border-[var(--border)] bg-[var(--panel)] p-5 sm:p-6 rounded-sm reveal-item">
+                        <div class="flex flex-wrap justify-between items-center gap-2 text-[10px] font-mono-code uppercase tracking-widest text-[var(--muted)] mb-3">
+                            <span>Language Breakdown</span>
+                            <span id="lang-bar-status" class="text-[var(--accent)]">Syncing...</span>
+                        </div>
+                        <div id="lang-stacked-bar" class="w-full h-2.5 bg-[var(--border)] rounded-sm overflow-hidden flex">
+                            <div class="h-full w-full bg-gradient-to-r from-[#3B82F6]/40 to-[#A855F7]/40 animate-pulse"></div>
+                        </div>
+                        <div id="lang-legend" class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-xs text-[var(--muted)] font-mono-code">
+                            <span>Loading language stats...</span>
+                        </div>
+                    </div>
+
+                    <!-- Filter Pills & Sort Controls -->
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[var(--border)] reveal-item">
+                        <div id="repo-filters" class="flex flex-wrap items-center gap-2">
+                            <button type="button" class="filter-pill is-active px-3.5 py-1.5 text-[10px] font-mono-code uppercase tracking-widest border border-[var(--border)] text-[var(--muted)] hover:text-white transition-all duration-300 rounded-sm" data-lang="All">
+                                All
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-mono-code uppercase tracking-widest text-[var(--muted)] mr-1">Sort:</span>
+                            <button type="button" id="sort-updated" class="sort-pill is-active px-3.5 py-1.5 text-[10px] font-mono-code uppercase tracking-widest border border-[var(--border)] text-[var(--muted)] hover:text-white transition-all duration-300 rounded-sm">
+                                Recently Updated
+                            </button>
+                            <button type="button" id="sort-stars" class="sort-pill px-3.5 py-1.5 text-[10px] font-mono-code uppercase tracking-widest border border-[var(--border)] text-[var(--muted)] hover:text-white transition-all duration-300 rounded-sm">
+                                Most Stars
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Repository Grid -->
+                    <div id="repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 reveal-item">
+                        <!-- Loading Skeletons -->
+                        <div class="border border-[var(--border)] bg-[var(--panel)] p-6 rounded-sm animate-pulse h-48"></div>
+                        <div class="border border-[var(--border)] bg-[var(--panel)] p-6 rounded-sm animate-pulse h-48"></div>
+                        <div class="border border-[var(--border)] bg-[var(--panel)] p-6 rounded-sm animate-pulse h-48"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: WORKFLOW -->
+        <section id="workflow" class="relative py-12 md:py-24 px-4 sm:px-6 md:px-8 z-10 w-full reveal-block">
+            <div class="section-slab">
+                <div class="section-inner py-14 px-5 sm:px-8 md:py-24 md:px-12 max-w-5xl mx-auto text-center flex flex-col items-center">
+                    <div class="text-[10px] font-mono-code text-[var(--accent)] font-medium tracking-widest mb-3 uppercase reveal-item">04 / WORKFLOW</div>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-[var(--fg)] mb-4 reveal-item">
+                        Simple process from start to push.
+                    </h2>
+                    <p class="text-sm text-[var(--muted)] mb-12 max-w-xl leading-relaxed reveal-item">
+                        No overcomplicated methodology — just four practical steps to turn an idea into a working repository.
+                    </p>
+
+                    <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-left reveal-item">
+                        <div class="border border-[var(--border)] bg-[var(--panel)] p-5 rounded-sm">
+                            <div class="text-[10px] font-mono-code text-[var(--accent-blue)] uppercase tracking-widest mb-2">01</div>
+                            <h3 class="text-base font-medium text-[var(--fg)] mb-1.5">Idea</h3>
+                            <p class="text-xs text-[var(--muted)] leading-relaxed">Spot a small problem worth solving or a concept worth testing.</p>
+                        </div>
+                        <div class="border border-[var(--border)] bg-[var(--panel)] p-5 rounded-sm">
+                            <div class="text-[10px] font-mono-code text-[var(--accent)] uppercase tracking-widest mb-2">02</div>
+                            <h3 class="text-base font-medium text-[var(--fg)] mb-1.5">Prototype</h3>
+                            <p class="text-xs text-[var(--muted)] leading-relaxed">Put together a minimal working version quickly to validate the approach.</p>
+                        </div>
+                        <div class="border border-[var(--border)] bg-[var(--panel)] p-5 rounded-sm">
+                            <div class="text-[10px] font-mono-code text-[var(--accent-violet)] uppercase tracking-widest mb-2">03</div>
+                            <h3 class="text-base font-medium text-[var(--fg)] mb-1.5">Build</h3>
+                            <p class="text-xs text-[var(--muted)] leading-relaxed">Clean up the structure, handle edge cases, and keep the code readable.</p>
+                        </div>
+                        <div class="border border-[var(--border)] bg-[var(--panel)] p-5 rounded-sm">
+                            <div class="text-[10px] font-mono-code text-[var(--accent-purple)] uppercase tracking-widest mb-2">04</div>
+                            <h3 class="text-base font-medium text-[var(--fg)] mb-1.5">Share</h3>
+                            <p class="text-xs text-[var(--muted)] leading-relaxed">Push to GitHub with clear notes so it can be used or improved later.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CONTACT & FOOTER -->
+        <section id="contact" class="relative py-12 md:py-24 px-4 sm:px-6 md:px-8 z-10 w-full reveal-block">
+            <div class="section-slab">
+                <div class="section-inner py-14 px-5 sm:px-8 md:py-24 md:px-12 w-full flex flex-col items-center text-center">
+
+                    <div class="text-[10px] font-mono-code text-[var(--accent)] font-medium tracking-widest mb-4 uppercase reveal-item">
+                        GITHUB / CONNECT
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[var(--fg)] mb-5 reveal-item">
+                        Want to check out the code or collaborate?
+                    </h2>
+                    <p class="text-sm text-[var(--muted)] mb-10 max-w-lg leading-relaxed reveal-item">
+                        All public projects live on GitHub. Feel free to browse the repositories, open an issue, or reach out if something looks interesting.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row w-full sm:w-auto items-center justify-center gap-4 reveal-item">
+                        <a href="https://github.com/White-Wolf-dv" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto group inline-flex items-center justify-center px-8 py-4 text-xs tracking-widest font-medium text-white uppercase bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] hover:from-white hover:to-white hover:text-black transition-all duration-300 rounded-sm shadow-[0_0_24px_rgba(99,102,241,0.3)]">
+                            <span>github.com/White-Wolf-dv</span>
+                            <svg class="w-4 h-4 ml-2.5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </a>
+                        <a href="https://github.com/White-Wolf-dv?tab=repositories" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 text-xs text-[var(--fg)] hover:bg-[var(--fg)] hover:text-black uppercase tracking-widest transition-colors font-medium border border-[var(--border)] rounded-sm text-center">
+                            All Repositories
+                        </a>
+                    </div>
+
+                    <footer class="mt-20 md:mt-28 pt-8 w-full border-t border-[var(--border)] flex flex-col sm:flex-row justify-between items-center text-[10px] font-mono-code text-[var(--muted)] uppercase tracking-widest gap-3 reveal-item">
+                        <span>White-Wolf-dv</span>
+                        <span class="hidden sm:inline text-[var(--border)]">•</span>
+                        <span>Hosted on GitHub Pages · Live GitHub API</span>
+                    </footer>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Application Logic -->
+    <script type="module">
+        import * as THREE from 'https://esm.sh/three@0.160.0';
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        /*
+         * ==========================================
+         * 1. CONFIGURATION & STATE
+         * ==========================================
+         */
+        const GITHUB_USERNAME = 'White-Wolf-dv';
+        const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isMobileDevice = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+
+        const CONFIG = {
+            scrollDistance: "+=3600",
+            scrubSmoothing: 1,
+            particleCount: isMobileDevice ? 2500 : 8500,
+            particleSize: isMobileDevice ? 1.8 : 1.5,
+            spread: 2400,
+            orbRadius: 270,
+            cameraZStart: 600,
+            cameraZEnd: 160,
+            idleRotationSpeed: isReducedMotion ? 0.0001 : 0.0007,
+            scrollRotationFactor: isReducedMotion ? 0 : 0.45
+        };
+
+        const state = {
+            scrollProgress: 0,
+            targetProgress: 0,
+            allRepos: [],
+            activeLang: 'All',
+            sortBy: 'updated'
+        };
+
+        // Strict Blue-Purple Theme Palette (Zero Orange/Red)
+        const THEMES = [
+            { id: '#pinned-stage', bg: '#030308', accent: '#6366F1', border: '#1c2038', panel: 'rgba(12, 15, 30, 0.52)' },
+            { id: '#about',        bg: '#050510', accent: '#3B82F6', border: '#1a233d', panel: 'rgba(10, 16, 34, 0.52)' },
+            { id: '#repos',        bg: '#03050d', accent: '#7C5CFF', border: '#211c3c', panel: 'rgba(16, 14, 34, 0.52)' },
+            { id: '#workflow',     bg: '#04030c', accent: '#8B5CF6', border: '#251a3e', panel: 'rgba(18, 13, 36, 0.52)' },
+            { id: '#contact',      bg: '#020309', accent: '#A855F7', border: '#221936', panel: 'rgba(14, 12, 28, 0.52)' }
+        ];
+
+        // Blue / Indigo / Violet / Cyan shades for language bar
+        const LANG_BAR_SHADES = ['#3B82F6', '#6366F1', '#7C5CFF', '#8B5CF6', '#A855F7', '#06B6D4', '#60A5FA'];
+
+        /*
+         * ==========================================
+         * 2. SCROLL HELPER & MOBILE DRAWER
+         * ==========================================
+         */
+        let lenis = null;
+
+        function scrollToTarget(selector) {
+            const el = document.querySelector(selector);
+            if (!el) return;
+
+            if (lenis && window.innerWidth >= 1024 && !isReducedMotion) {
+                lenis.scrollTo(el, { offset: 0, duration: 1.5 });
+            } else {
+                el.scrollIntoView({ behavior: isReducedMotion ? 'auto' : 'smooth', block: 'start' });
+            }
+        }
+
+        function initNavigationAndDrawer() {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const drawer = document.getElementById('mobile-drawer');
+            const iconHamburger = document.getElementById('icon-hamburger');
+            const iconClose = document.getElementById('icon-close');
+
+            function closeDrawer() {
+                if (!drawer) return;
+                drawer.classList.add('hidden');
+                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+                if (iconHamburger) iconHamburger.classList.remove('hidden');
+                if (iconClose) iconClose.classList.add('hidden');
+            }
+
+            if (menuBtn && drawer) {
+                menuBtn.addEventListener('click', () => {
+                    const isOpen = !drawer.classList.contains('hidden');
+                    if (isOpen) {
+                        closeDrawer();
+                    } else {
+                        drawer.classList.remove('hidden');
+                        menuBtn.setAttribute('aria-expanded', 'true');
+                        iconHamburger.classList.add('hidden');
+                        iconClose.classList.remove('hidden');
+                    }
+                });
+            }
+
+            // Handle all [data-scroll-to] links & buttons cleanly
+            document.querySelectorAll('[data-scroll-to]').forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    const target = trigger.getAttribute('data-scroll-to');
+                    if (target && target.startsWith('#')) {
+                        e.preventDefault();
+                        closeDrawer();
+                        scrollToTarget(target);
+                    }
+                });
+            });
+        }
+
+        function initScroll() {
+            // Only enable Lenis smooth wheel hijacking on non-touch desktop
+            if (!isMobileDevice && !isReducedMotion && window.innerWidth >= 1024) {
+                lenis = new Lenis({
+                    duration: 1.8,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    direction: 'vertical',
+                    gestureDirection: 'vertical',
+                    smooth: true,
+                    smoothTouch: false,
+                    wheelMultiplier: 0.8
+                });
+
+                lenis.on('scroll', ScrollTrigger.update);
+                gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+                gsap.ticker.lagSmoothing(0);
+            }
+        }
+
+        /*
+         * ==========================================
+         * 3. LIVE GITHUB API INTEGRATION
+         * ==========================================
+         */
+        async function loadGitHubData() {
+            try {
+                const [userRes, reposRes] = await Promise.all([
+                    fetch(`https://api.github.com/users/${GITHUB_USERNAME}`),
+                    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`)
+                ]);
+
+                if (!userRes.ok || !reposRes.ok) {
+                    throw new Error(`GitHub API error: ${userRes.status} / ${reposRes.status}`);
+                }
+
+                const userData = await userRes.json();
+                const reposData = await reposRes.json();
+
+                state.allRepos = Array.isArray(reposData) ? reposData : [];
+
+                populateProfile(userData, state.allRepos);
+                populateLanguageBreakdown(state.allRepos);
+                buildRepoFilters(state.allRepos);
+                renderRepos();
+            } catch (err) {
+                console.warn('GitHub API fetch failed:', err);
+                renderRateLimitFallback();
+            } finally {
+                setTimeout(() => ScrollTrigger.refresh(), 120);
+            }
+        }
+
+        function populateProfile(user, repos) {
+            const displayName = user.name || user.login || GITHUB_USERNAME;
+            const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+
+            // Calculate primary language
+            const langCounts = {};
+            repos.forEach(r => {
+                if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+            });
+            const topLangEntry = Object.entries(langCounts).sort((a, b) => b[1] - a[1])[0];
+            const topLang = topLangEntry ? topLangEntry[0] : 'N/A';
+
+            const heroNameEl = document.getElementById('hero-title-name');
+            const profileNameEl = document.getElementById('profile-name');
+            if (heroNameEl) heroNameEl.textContent = displayName;
+            if (profileNameEl) profileNameEl.textContent = displayName;
+
+            if (user.bio && user.bio.trim()) {
+                const heroBioEl = document.getElementById('hero-bio');
+                const profileBioEl = document.getElementById('profile-bio');
+                if (heroBioEl) heroBioEl.textContent = user.bio;
+                if (profileBioEl) profileBioEl.textContent = user.bio;
+            }
+
+            const metaContainer = document.getElementById('profile-meta');
+            if (metaContainer) {
+                const parts = [];
+                if (user.location) parts.push(`<span>${escapeHtml(user.location)}</span>`);
+                if (user.created_at) parts.push(`<span>Joined ${new Date(user.created_at).getFullYear()}</span>`);
+                if (user.blog) {
+                    const url = user.blog.startsWith('http') ? user.blog : `https://${user.blog}`;
+                    parts.push(`<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">${escapeHtml(user.blog.replace(/^https?:\/\//, ''))}</a>`);
+                }
+                if (parts.length) metaContainer.innerHTML = parts.join('<span class="opacity-40">•</span>');
+            }
+
+            document.getElementById('stat-repos').textContent = user.public_repos ?? repos.length;
+            document.getElementById('stat-followers').textContent = user.followers ?? 0;
+            document.getElementById('stat-stars').textContent = totalStars;
+            document.getElementById('stat-top-lang').textContent = topLang;
+
+            const navRepoCount = document.getElementById('nav-repo-count');
+            if (navRepoCount) navRepoCount.textContent = `Repos: ${user.public_repos ?? repos.length}`;
+
+            if (user.avatar_url) {
+                const navImg = document.getElementById('nav-avatar');
+                const navFallback = document.getElementById('nav-avatar-fallback');
+                const profImg = document.getElementById('profile-avatar');
+                const profFallback = document.getElementById('profile-avatar-fallback');
+
+                navImg.onload = () => {
+                    navImg.classList.remove('hidden');
+                    navFallback.classList.add('hidden');
+                };
+                navImg.src = user.avatar_url;
+
+                profImg.onload = () => {
+                    profImg.classList.remove('hidden');
+                    profFallback.classList.add('hidden');
+                };
+                profImg.src = user.avatar_url;
+            }
+        }
+
+        function populateLanguageBreakdown(repos) {
+            const langMap = {};
+            repos.forEach(r => {
+                if (r.language) langMap[r.language] = (langMap[r.language] || 0) + 1;
+            });
+
+            const sorted = Object.entries(langMap).sort((a, b) => b[1] - a[1]);
+            const total = sorted.reduce((sum, [, c]) => sum + c, 0) || 1;
+
+            const statusEl = document.getElementById('lang-bar-status');
+            const barEl = document.getElementById('lang-stacked-bar');
+            const legendEl = document.getElementById('lang-legend');
+
+            if (statusEl) statusEl.textContent = `${repos.length} Public Repos`;
+            barEl.innerHTML = '';
+            legendEl.innerHTML = '';
+
+            if (sorted.length === 0) {
+                legendEl.innerHTML = '<span>No language metadata found on public repositories yet.</span>';
+                return;
+            }
+
+            sorted.forEach(([lang, count], idx) => {
+                const pct = ((count / total) * 100).toFixed(1).replace(/\.0$/, '');
+                const color = LANG_BAR_SHADES[idx % LANG_BAR_SHADES.length];
+
+                const seg = document.createElement('div');
+                seg.style.width = `${pct}%`;
+                seg.style.backgroundColor = color;
+                seg.title = `${lang}: ${pct}%`;
+                barEl.appendChild(seg);
+
+                const item = document.createElement('span');
+                item.className = 'inline-flex items-center gap-2';
+                item.innerHTML = `<span class="w-2 h-2 rounded-full inline-block" style="background:${color}"></span><span class="text-[var(--fg)]">${escapeHtml(lang)}</span><span class="opacity-70">${pct}%</span>`;
+                legendEl.appendChild(item);
+            });
+        }
+
+        function buildRepoFilters(repos) {
+            const filtersEl = document.getElementById('repo-filters');
+            const languages = [...new Set(repos.map(r => r.language).filter(Boolean))];
+            const allLangs = ['All', ...languages];
+
+            filtersEl.innerHTML = '';
+            allLangs.forEach(lang => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `filter-pill px-3.5 py-1.5 text-[10px] font-mono-code uppercase tracking-widest border border-[var(--border)] text-[var(--muted)] hover:text-white transition-all duration-300 rounded-sm ${lang === state.activeLang ? 'is-active' : ''}`;
+                btn.textContent = lang;
+                btn.addEventListener('click', () => {
+                    state.activeLang = lang;
+                    filtersEl.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                    renderRepos();
+                    ScrollTrigger.refresh();
+                });
+                filtersEl.appendChild(btn);
+            });
+        }
+
+        function renderRepos() {
+            const grid = document.getElementById('repos-grid');
+            grid.innerHTML = '';
+
+            let list = state.activeLang === 'All'
+                ? [...state.allRepos]
+                : state.allRepos.filter(r => r.language === state.activeLang);
+
+            if (state.sortBy === 'stars') {
+                list.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
+            } else {
+                list.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center text-xs text-[var(--muted)] py-12 border border-[var(--border)] bg-[var(--panel)] rounded-sm">No public repositories match this filter.</div>`;
+                return;
+            }
+
+            list.forEach((repo, idx) => {
+                const lang = repo.language || 'Other';
+                const dotColor = LANG_BAR_SHADES[idx % LANG_BAR_SHADES.length];
+                const updatedDate = repo.updated_at
+                    ? new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                    : '';
+                const desc = repo.description && repo.description.trim()
+                    ? repo.description
+                    : 'No description provided.';
+
+                const card = document.createElement('a');
+                card.href = repo.html_url;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.className = 'border border-[var(--border)] bg-[var(--panel)] backdrop-blur-md p-6 flex flex-col hover:border-[var(--accent)] transition-all duration-300 rounded-sm group relative overflow-hidden hover:-translate-y-1';
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <svg class="w-5 h-5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <svg class="w-4 h-4 text-[var(--muted)] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base text-[var(--fg)] font-medium mb-2 group-hover:text-white transition-colors truncate">
+                        ${escapeHtml(repo.name)}
+                    </h3>
+                    <p class="text-xs text-[var(--muted)] leading-relaxed flex-1 mb-6 line-clamp-3">
+                        ${escapeHtml(desc)}
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-[var(--border)] text-[10px] font-mono-code uppercase tracking-wider text-[var(--muted)] flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full inline-block" style="background:${dotColor}"></span>
+                            ${escapeHtml(lang)}
+                        </span>
+                        <div class="flex items-center gap-3">
+                            <span class="inline-flex items-center gap-1" title="Stars">
+                                <svg class="w-3.5 h-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                                ${repo.stargazers_count || 0}
+                            </span>
+                            <span class="inline-flex items-center gap-1" title="Forks">
+                                <svg class="w-3.5 h-3.5 text-[var(--accent-blue)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="18" r="3"/>
+                                    <circle cx="6" cy="6" r="3"/>
+                                    <circle cx="18" cy="6" r="3"/>
+                                    <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/>
+                                    <path d="M12 12v3"/>
+                                </svg>
+                                ${repo.forks_count || 0}
+                            </span>
+                            ${updatedDate ? `<span class="opacity-65 hidden sm:inline">${updatedDate}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#3B82F6] to-[#A855F7] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function renderRateLimitFallback() {
+            const statusEl = document.getElementById('lang-bar-status');
+            const barEl = document.getElementById('lang-stacked-bar');
+            const legendEl = document.getElementById('lang-legend');
+
+            if (statusEl) statusEl.textContent = 'Offline / Rate Limited';
+            if (barEl) barEl.innerHTML = '<div class="h-full w-full bg-[var(--border)]"></div>';
+            if (legendEl) legendEl.innerHTML = '<span>GitHub API is temporarily unavailable. Visit GitHub directly to view live stats.</span>';
+
+            const grid = document.getElementById('repos-grid');
+            if (grid) {
+                grid.innerHTML = `
+                    <div class="col-span-full border border-[var(--border)] bg-[var(--panel)] p-8 rounded-sm text-center flex flex-col items-center gap-4">
+                        <svg class="w-8 h-8 text-[var(--accent)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <p class="text-xs text-[var(--muted)] max-w-md leading-relaxed">
+                            Unable to load repositories right now (GitHub API rate limit or network restriction). You can browse all public repositories directly on GitHub.
+                        </p>
+                        <a href="https://github.com/White-Wolf-dv?tab=repositories" target="_blank" rel="noopener noreferrer" class="px-6 py-3 text-xs uppercase tracking-widest font-medium bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] text-white hover:from-white hover:to-white hover:text-black transition-all duration-300 rounded-sm">
+                            Open GitHub Repositories
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        function initSortControls() {
+            const btnUpdated = document.getElementById('sort-updated');
+            const btnStars = document.getElementById('sort-stars');
+
+            if (btnUpdated && btnStars) {
+                btnUpdated.addEventListener('click', () => {
+                    state.sortBy = 'updated';
+                    btnUpdated.classList.add('is-active');
+                    btnStars.classList.remove('is-active');
+                    renderRepos();
+                });
+
+                btnStars.addEventListener('click', () => {
+                    state.sortBy = 'stars';
+                    btnStars.classList.add('is-active');
+                    btnUpdated.classList.remove('is-active');
+                    renderRepos();
+                });
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /*
+         * ==========================================
+         * 4. WEBGL SUBSYSTEM (Optimized for Mobile)
+         * ==========================================
+         */
+        let scene, camera, renderer, particles;
+        let rafId = null;
+
+        const webglState = {
+            fieldPositions: null,
+            orbPositions: null
+        };
+
+        const themeProxy = {
+            bg: new THREE.Color(THEMES[0].bg),
+            accent: new THREE.Color(THEMES[0].accent)
+        };
+
+        function initWebGL() {
+            const container = document.getElementById('webgl-container');
+            if (!container) return;
+
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(themeProxy.bg.getHex(), 0.0015);
+            scene.background = themeProxy.bg;
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 3000);
+            camera.position.z = CONFIG.cameraZStart;
+
+            renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileDevice ? 1.25 : 1.75));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            initParticles();
+            window.addEventListener('resize', resizeWebGL);
+
+            // Pause WebGL loop when tab is hidden to save battery/CPU
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                } else if (!rafId) {
+                    renderWebGL();
+                }
+            });
+
+            renderWebGL();
+        }
+
+        function initParticles() {
+            const geometry = new THREE.BufferGeometry();
+            const vertices = new Float32Array(CONFIG.particleCount * 3);
+
+            webglState.fieldPositions = new Float32Array(CONFIG.particleCount * 3);
+            webglState.orbPositions = new Float32Array(CONFIG.particleCount * 3);
+
+            for (let i = 0; i < CONFIG.particleCount; i++) {
+                webglState.fieldPositions[i * 3] = (Math.random() - 0.5) * CONFIG.spread;
+                webglState.fieldPositions[i * 3 + 1] = (Math.random() - 0.5) * CONFIG.spread;
+                webglState.fieldPositions[i * 3 + 2] = (Math.random() - 0.5) * CONFIG.spread;
+
+                const u = Math.random();
+                const v = Math.random();
+                const theta = 2 * Math.PI * u;
+                const phi = Math.acos(2 * v - 1);
+                const r = CONFIG.orbRadius * Math.cbrt(Math.random());
+
+                webglState.orbPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                webglState.orbPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                webglState.orbPositions[i * 3 + 2] = r * Math.cos(phi);
+
+                vertices[i * 3] = webglState.orbPositions[i * 3];
+                vertices[i * 3 + 1] = webglState.orbPositions[i * 3 + 1];
+                vertices[i * 3 + 2] = webglState.orbPositions[i * 3 + 2];
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+
+            const material = new THREE.PointsMaterial({
+                color: themeProxy.accent,
+                size: CONFIG.particleSize,
+                sizeAttenuation: true,
+                transparent: true,
+                opacity: 0.62,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+        }
+
+        function resizeWebGL() {
+            if (!camera || !renderer) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function renderWebGL() {
+            rafId = requestAnimationFrame(renderWebGL);
+
+            state.scrollProgress += (state.targetProgress - state.scrollProgress) * 0.05;
+
+            const p = state.scrollProgress;
+            const t = Math.max(0, Math.min(1, (p - 0.15) / (0.75 - 0.15)));
+            const smooth = t * t * (3 - 2 * t);
+            const orbMix = Math.max(0.8 * (1 - smooth), 0.14);
+
+            const positions = particles.geometry.attributes.position.array;
+            const field = webglState.fieldPositions;
+            const orb = webglState.orbPositions;
+
+            for (let i = 0; i < positions.length; i++) {
+                positions[i] = field[i] + (orb[i] - field[i]) * orbMix;
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+
+            if (!isReducedMotion) {
+                camera.position.z = CONFIG.cameraZStart - ((CONFIG.cameraZStart - CONFIG.cameraZEnd) * state.scrollProgress);
+                scene.fog.density = 0.0015 + (state.scrollProgress * 0.0005);
+                particles.rotation.y += CONFIG.idleRotationSpeed + (p * 0.0008);
+                particles.rotation.x = state.scrollProgress * CONFIG.scrollRotationFactor;
+            } else {
+                particles.rotation.y += CONFIG.idleRotationSpeed;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        /*
+         * ==========================================
+         * 5. GSAP ANIMATIONS & THEME CONTROLLER
+         * ==========================================
+         */
+        function applyTheme(theme) {
+            gsap.to(document.documentElement, {
+                '--bg': theme.bg,
+                '--accent': theme.accent,
+                '--border': theme.border,
+                '--panel': theme.panel,
+                duration: 1.1,
+                ease: 'power2.out'
+            });
+
+            if (!scene || !particles) return;
+
+            const targetBg = new THREE.Color(theme.bg);
+            const targetAccent = new THREE.Color(theme.accent);
+
+            gsap.to(themeProxy.bg, {
+                r: targetBg.r, g: targetBg.g, b: targetBg.b,
+                duration: 1.1,
+                onUpdate: () => {
+                    scene.background.copy(themeProxy.bg);
+                    scene.fog.color.copy(themeProxy.bg);
+                }
+            });
+
+            gsap.to(themeProxy.accent, {
+                r: targetAccent.r, g: targetAccent.g, b: targetAccent.b,
+                duration: 1.1,
+                onUpdate: () => {
+                    particles.material.color.copy(themeProxy.accent);
+                }
+            });
+        }
+
+        function initThemesAndNav() {
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            THEMES.forEach((theme) => {
+                ScrollTrigger.create({
+                    trigger: theme.id,
+                    start: 'top 55%',
+                    end: 'bottom 55%',
+                    onEnter: () => applyTheme(theme),
+                    onEnterBack: () => applyTheme(theme)
+                });
+            });
+
+            // Highlight active desktop nav link
+            const navSections = ['#about', '#phase-3-content', '#repos', '#workflow', '#contact'];
+            navSections.forEach((id, idx) => {
+                ScrollTrigger.create({
+                    trigger: id,
+                    start: 'top center',
+                    end: 'bottom center',
+                    onToggle: (self) => {
+                        if (self.isActive && navLinks[idx]) {
+                            navLinks.forEach(l => l.classList.remove('is-active'));
+                            navLinks[idx].classList.add('is-active');
+                        }
+                    }
+                });
+            });
+        }
+
+        function initResponsiveTimelines() {
+            const mm = gsap.matchMedia();
+
+            // DESKTOP (>= 1024px): Full 4-Phase Pinned Stage Experience
+            mm.add('(min-width: 1024px)', () => {
+                gsap.fromTo('#phase-1-content .line-content',
+                    { yPercent: 110 },
+                    { yPercent: 0, duration: 1.0, stagger: 0.14, ease: 'power3.out', delay: 0.15 }
+                );
+                gsap.to('#ui-top, #ui-bottom', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', delay: 0.4 });
+                gsap.to('#hero-descriptor, #hero-ctas', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power2.out', delay: 0.65 });
+
+                gsap.set('.feature-card', { opacity: 0 });
+
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '#pinned-stage',
+                        start: 'top top',
+                        end: CONFIG.scrollDistance,
+                        pin: true,
+                        scrub: isReducedMotion ? true : CONFIG.scrubSmoothing,
+                        onUpdate: (self) => {
+                            state.targetProgress = self.progress;
+                            gsap.set('#scroll-progress', { scaleY: self.progress });
+                        }
+                    }
+                });
+
+                // Phase 1 -> Phase 2
+                tl.to('#phase-1-content', { opacity: 0, y: -40, filter: 'blur(8px)', duration: 1, ease: 'power2.inOut', pointerEvents: 'none' }, 0.1)
+                  .to('#phase-2-content', { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out', pointerEvents: 'auto' }, 0.5)
+                  .to('#phase-2-scanline', { opacity: 0.45, duration: 0.2, ease: 'power1.inOut' }, 0.6)
+                  .to('#phase-2-scanline', { top: '110%', duration: 1.2, ease: 'linear' }, 0.6)
+                  .to('#phase-2-scanline', { opacity: 0, duration: 0.2, ease: 'power1.inOut' }, 1.6);
+
+                // Phase 2 -> Phase 3 (02 / APPROACH)
+                tl.to('#phase-2-content', { opacity: 0, y: -40, filter: 'blur(8px)', duration: 1, ease: 'power2.inOut', pointerEvents: 'none' }, 1.7)
+                  .to('#phase-3-content', { opacity: 1, duration: 0.8, ease: 'power2.out', pointerEvents: 'auto' }, 1.8)
+                  .to('#phase-3-intro', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.9)
+                  .fromTo('.feature-card',
+                      { opacity: 0, y: 30, scale: 0.94, filter: 'blur(10px)' },
+                      { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', stagger: 0.16, duration: 1.1, ease: 'power3.out' },
+                      2.1
+                  );
+
+                // Hold cards
+                tl.to('.feature-card', { y: -12, duration: 1.6, ease: 'none' }, 3.3);
+
+                // Phase 3 -> Phase 4 (Bridge)
+                tl.to('#phase-3-content', { opacity: 0, y: -40, filter: 'blur(8px)', duration: 1, ease: 'power2.inOut', pointerEvents: 'none' }, 5.3)
+                  .to('#bridge-content', { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out', pointerEvents: 'auto' }, 5.6)
+                  .to('.bridge-stagger', { opacity: 1, y: 0, duration: 0.9, stagger: 0.14, ease: 'power3.out' }, 5.7);
+
+                // Exit
+                tl.to('#bridge-content, #ui-top, #ui-bottom', {
+                    opacity: 0,
+                    y: -20,
+                    filter: 'blur(4px)',
+                    duration: 0.9,
+                    ease: 'power2.inOut'
+                }, 7.3);
+            });
+
+            // MOBILE & TABLET (< 1024px): Lightweight Scroll Reveals & Natural Vertical Flow
+            mm.add('(max-width: 1023px)', () => {
+                // Gentle WebGL camera parallax on mobile scroll
+                ScrollTrigger.create({
+                    trigger: document.body,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    onUpdate: (self) => {
+                        state.targetProgress = self.progress * 0.65;
+                    }
+                });
+
+                if (!isReducedMotion) {
+                    document.querySelectorAll('.mobile-reveal').forEach(el => {
+                        gsap.from(el, {
+                            y: 22,
+                            opacity: 0,
+                            duration: 0.7,
+                            ease: 'power2.out',
+                            clearProps: 'transform,opacity',
+                            scrollTrigger: {
+                                trigger: el,
+                                start: 'top 88%',
+                                once: true
+                            }
+                        });
+                    });
+                }
+            });
+
+            // Shared Section Reveals (About, Repos, Workflow, Contact)
+            if (!isReducedMotion) {
+                document.querySelectorAll('.reveal-block').forEach(block => {
+                    gsap.from(block.querySelectorAll('.reveal-item'), {
+                        y: 24,
+                        opacity: 0,
+                        duration: 0.8,
+                        stagger: 0.1,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: block,
+                            start: 'top 84%',
+                            once: true
+                        }
+                    });
+                });
+            }
+        }
+
+        /*
+         * ==========================================
+         * 6. BOOTSTRAP
+         * ==========================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            initWebGL();
+            initScroll();
+            initNavigationAndDrawer();
+            initThemesAndNav();
+            initResponsiveTimelines();
+            initSortControls();
+            loadGitHubData();
+        });
+    </script>
+
+</body>
+</html>
